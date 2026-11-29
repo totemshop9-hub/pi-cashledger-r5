@@ -1,0 +1,1 @@
+Build a self-contained household budget site entry (single-page static app: home, activity, envelopes, goals) with 4 screenshots (desktop overview, activity, envelopes, phone goals) and a dossier.json entrypoint; CashLedger identity, ink navy/amber, working add-transaction and envelope top-up.
