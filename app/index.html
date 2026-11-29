@@ -1,0 +1,114 @@
+<!doctype html>
+<html lang="id">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Anggaran Rumah Tangga &bull; Household Budget</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header class="bar">
+    <div class="brand">
+      <span class="mark">A</span><span class="name">Anggaran<span class="sub"> Rumah Tangga</span></span>
+    </div>
+    <nav class="nav">
+      <a class="tab" href="#/">Beranda</a>
+      <a class="tab" href="#/transaksi">Transaksi</a>
+      <a class="tab" href="#/anggaran">Anggaran</a>
+      <a class="tab" href="#/tabungan">Tabungan</a>
+    </nav>
+  </header>
+
+  <main id="mount"></main>
+
+  <template id="t-dashboard">
+    <section class="page">
+      <h1>Beranda <span class="muted">&#183; Anggaran bulan ini</span></h1>
+      <div class="kpis">
+        <div class="kpi">
+          <div class="label">Saldo tersedia</div>
+          <div class="value" id="d-balance">&#36;0,00</div>
+        </div>
+        <div class="kpi good">
+          <div class="label">Pemasukan bulan ini</div>
+          <div class="value" id="d-income">&#36;0,00</div>
+        </div>
+        <div class="kpi bad">
+          <div class="label">Pengeluaran bulan ini</div>
+          <div class="value" id="d-expense">&#36;0,00</div>
+        </div>
+        <div class="kpi">
+          <div class="label">Sisa anggaran</div>
+          <div class="value" id="d-left">&#36;0,00</div>
+        </div>
+      </div>
+      <div class="grid2">
+        <div class="card">
+          <h2>Transaksi terbaru</h2>
+          <table class="plain" id="d-recent">
+            <thead><tr><th>Tanggal</th><th>Keterangan</th><th class="num">Kategori</th><th class="num">Jumlah</th></tr></thead>
+            <tbody id="d-recent-body"></tbody>
+          </table>
+          <p class="foot"><a href="#/transaksi">Lihat semua transaksi &rarr;</a></p>
+        </div>
+        <div class="card">
+          <h2>Tambah transaksi</h2>
+          <form id="d-add" novalidate>
+            <div class="row2">
+              <div class="field"><label>Tanggal <input type="date" id="d-date" required></label></div>
+              <div class="field"><label>Keterangan <input type="text" id="d-desc" placeholder="mis. Belanja bulanan" required></label></div>
+            </div>
+            <div class="row2">
+              <div class="field"><label>Tipe <select id="d-type" required><option value="pengeluaran">Pengeluaran</option><option value="pemasukan">Pemasukan</option></select></label></div>
+              <div class="field"><label>Kategori <select id="d-cat" required></select></label></div>
+            </div>
+            <div class="field"><label>Jumlah <input type="number" id="d-amt" step="0.01" min="0" placeholder="0,00" required></label></div>
+            <button class="btn" type="submit">Simpan</button>
+          </form>
+        </div>
+        <div class="card">
+          <h2>Pengeluaran per kategori bulan ini</h2>
+          <div id="d-chart"></div>
+        </div>
+      </div>
+    </section>
+  </template>
+
+  <template id="t-transaksi">
+    <section class="page">
+      <h1>Transaksi <a class="add-link" href="#/transaksi">+ Tambah</a></h1>
+      <div class="toolbar">
+        <label><select id="tx-filter"><option value="all">Semua</option><option value="pemasukan">Pemasukan</option><option value="pengeluaran">Pengeluaran</option></select></label>
+        <label><input type="text" id="tx-search" placeholder="Cari keterangan&#8230;"></label>
+      </div>
+      <table class="full" id="tx-table">
+        <thead><tr><th>Tanggal</th><th>Keterangan</th><th>Kategori</th><th class="num">Tipe</th><th class="num">Jumlah</th><th class="num">Saldo</th></tr></thead>
+        <tbody id="tx-body"></tbody>
+      </table>
+      <p class="foot" id="tx-total"></p>
+    </section>
+  </template>
+
+  <template id="t-anggaran">
+    <section class="page">
+      <h1>Anggaran per kategori</h1>
+      <p class="intro">Setiap kategori punya batas bulanan. Bar merah berarti melebihi batas.</p>
+      <div class="cards" id="budget-grid"></div>
+    </section>
+  </template>
+
+  <template id="t-tabungan">
+    <section class="page">
+      <h1>Tabungan dan tujuan</h1>
+      <p class="intro">Tabungan ditarik dari saldo tersedia. Setiap tujuan menargetkan tanggalnya.</p>
+      <div class="cards" id="goal-grid"></div>
+    </section>
+  </template>
+
+  <template id="t-notfound">
+    <section class="page"><h1>Halaman tidak ada</h1><p><a href="#/">Kembali ke beranda</a></p></section>
+  </template>
+
+  <script type="module" src="js/ui.js"></script>
+</body>
+</html>
